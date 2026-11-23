@@ -11,16 +11,15 @@ public class Product {
         this.jumlah = jumlah;
     }
 
-    public long getKode (){
+    public long getKode() {
         return kode;
     }
 
-    public String getJudul(){
+    public String getJudul() {
         return judul;
     }
 
-    public int getJumlah () {
+    public int getJumlah() {
         return jumlah;
     }
-
 }

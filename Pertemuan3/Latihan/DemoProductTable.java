@@ -8,8 +8,7 @@ import java.util.List;
 public class DemoProductTable {
 
     static class ProductModel extends AbstractTableModel {
-        private  final String[] headers = {"kode", "judul", "jumlah"};
-
+        private final String[] headers = {"Kode", "Judul", "Jumlah"};
         private final List<Product> items;
 
         ProductModel(List<Product> items) {
@@ -22,7 +21,7 @@ public class DemoProductTable {
 
         @Override
         public int getRowCount() {
-            return  items.size();
+            return items.size();
         }
 
         @Override
@@ -32,7 +31,7 @@ public class DemoProductTable {
 
         @Override
         public int getColumnCount() {
-            return  headers.length;
+            return headers.length;
         }
 
         @Override
@@ -46,31 +45,24 @@ public class DemoProductTable {
                 case 0 -> Long.class;
                 case 1 -> String.class;
                 case 2 -> Integer.class;
-
                 default -> Object.class;
             };
-
         }
 
         @Override
         public Object getValueAt(int row, int col) {
             Product p = items.get(row);
-
-            return switch (col){
+            return switch (col) {
                 case 0 -> p.getKode();
                 case 1 -> p.getJudul();
                 case 2 -> p.getJumlah();
-                default ->  null;
+                default -> null;
             };
         }
-
-
     }
 
     public static void main(String[] args) {
-
         SwingUtilities.invokeLater(() -> {
-
             ProductModel model = new ProductModel(List.of(
                     new Product(11L, "Keyboard", 100),
                     new Product(12L, "Mouse", 20),
@@ -78,18 +70,14 @@ public class DemoProductTable {
             ));
 
             JTable table = new JTable(model);
-
             table.setAutoCreateRowSorter(true);
 
             JButton cekBtn = new JButton("Cek Kode");
-
             cekBtn.addActionListener(e -> {
                 int viewRow = table.getSelectedRow();
-
-                if (viewRow < 0 ) return;
+                if (viewRow < 0) return;
 
                 int modelRow = table.convertRowIndexToModel(viewRow);
-
                 Product dipilih = model.getAt(modelRow);
 
                 JOptionPane.showMessageDialog(null, "Kode dipilih: " + dipilih.getKode());
